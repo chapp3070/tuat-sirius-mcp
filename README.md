@@ -71,20 +71,20 @@ npx -y @chapp3070/tuat-sirius-mcp setup
 **Claude Code**
 
 ```bat
-claude plugin marketplace add chapp3070/tuat-sirius-mcp#v0.1.0
+claude plugin marketplace add chapp3070/tuat-sirius-mcp#v0.1.1
 claude plugin install tuat-sirius@tuat-sirius-mcp
 ```
 
 **Codex CLI**
 
 ```bat
-codex plugin marketplace add chapp3070/tuat-sirius-mcp@v0.1.0
+codex plugin marketplace add chapp3070/tuat-sirius-mcp@v0.1.1
 codex plugin add tuat-sirius@tuat-sirius-mcp
 ```
 
 **Google Antigravity**
 
-[リポジトリのZIPファイル](https://github.com/chapp3070/tuat-sirius-mcp/archive/refs/tags/v0.1.0.zip)を展開し、中にある `plugins\tuat-sirius` の場所を指定します。
+[リポジトリのZIPファイル](https://github.com/chapp3070/tuat-sirius-mcp/archive/refs/tags/v0.1.1.zip)を展開し、中にある `plugins\tuat-sirius` の場所を指定します。
 
 ```bat
 agy plugin install "C:\展開した場所\plugins\tuat-sirius"
@@ -159,9 +159,9 @@ Skillは、追加したときの版のまま変わりません。「AIへの追�
 使う版を固定したいときは、プラグインの代わりにMCPサーバーだけを登録し、版の番号を付けます。Skillは入りません。
 
 ```bat
-claude mcp add --scope user tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
-codex mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
-agy mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
+claude mcp add --scope user tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.1
+codex mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.1
+agy mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.1
 ```
 
 ## 困ったとき

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tuat-sirius",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "東京農工大学のSIRIUS-LMSの課題、お知らせ、教材、予定を読む、非公式のツール",
   "author": { "name": "tuat-sirius-mcp contributors" },
   "license": "MIT",
