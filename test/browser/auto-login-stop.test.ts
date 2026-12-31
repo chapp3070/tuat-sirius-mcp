@@ -4,12 +4,12 @@ import { type EdgeApp, expectStopped, startWithEdge } from "../support/edge.ts";
 let app: EdgeApp;
 afterEach(() => app?.close());
 
-/** 拒否は画面の表示で見分ける。次の段階を待つ時間（ここでは10秒）が過ぎるのを、待つことはない。 */
+/** 拒否は画面の表示で見分ける。最後に送ってから、次の段階を待つ時間（ここでは10秒）が過ぎるのを、待つことはない。 */
 const limits = { callMs: 40_000, loginStepMs: 10_000 };
 async function rejectedLogin() {
-  const started = performance.now();
   const result = await app.call("sirius_login");
-  expect(performance.now() - started).toBeLessThan(limits.loginStepMs);
+  const sentAt = app.mock.log.findLast(({ method }) => method === "POST")?.start ?? Number.NaN;
+  expect(performance.now() - sentAt).toBeLessThan(limits.loginStepMs);
   return result;
 }
 

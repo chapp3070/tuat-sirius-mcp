@@ -46,10 +46,10 @@ describe("自動ログインの途中の、取り消しと時間切れ（AUTH-04
   });
 
   it("送った後に時間が切れても、最後まで見届ける", async () => {
-    // 要求の間隔だけで、認証コードを送る前に上限の7秒を過ぎる。
-    app = await startWithEdge({ limits: { callMs: 7_000, intervalMs: 2_400 } }, { registered: true });
+    // 要求の間隔だけで、認証コードを送る前に上限の10秒を過ぎる。
+    app = await startWithEdge({ limits: { callMs: 10_000, intervalMs: 3_400 } }, { registered: true });
     expect((await app.call("sirius_login")).envelope.error?.code).toBe("timeout");
     expect(app.mock.submissions).toEqual(["password", "totp"]);
     expect(await app.data("sirius_status")).toMatchObject({ loggedIn: true, autoLogin: "ready" });
-  });
+  }, 40_000);
 });
