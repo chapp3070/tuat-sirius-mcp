@@ -22,6 +22,8 @@ export async function makePrivateDir(dir: string): Promise<void> {
   const { stdout } = await run(system32("whoami.exe"), ["/user", "/fo", "csv", "/nh"], { windowsHide: true });
   const sid = /"(S-1-[0-9-]+)"/.exec(stdout)?.[1];
   if (!sid) throw new Error("SID");
+  // /inheritance:rで消えるのは、親から継いだ権限だけ。フォルダーに直接付いた、ほかの人の権限を先に消す
+  await run(system32("icacls.exe"), [dir, "/reset", "/q"], { windowsHide: true });
   await run(system32("icacls.exe"), [dir, "/inheritance:r", "/grant:r", `*${sid}:(OI)(CI)F`, "/q"], {
     windowsHide: true,
   });

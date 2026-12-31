@@ -52,6 +52,8 @@ describe("setup", () => {
 
   it("注意事項、学習の設定、選んだ内容の順に進み、設定を本人だけが読める場所に保存する（PRIV-06、SEC-08）", async () => {
     app = await startApp(world([]), { config: null });
+    // 親から継いだ権限のほかに、PCのほかの利用者も読める権限が直接付いていた場合
+    await system32("icacls.exe", app.dataDir, "/grant", "*S-1-5-32-545:(OI)(CI)RX");
     const materials = path.join(app.materialsDir, "教材 1");
     const text = await cli(
       ["setup"],
