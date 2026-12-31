@@ -62,8 +62,9 @@ export interface TestApp {
   close(): Promise<void>;
 }
 
+/** ユーザー名に日本語や空白が入ったPCでも動くことを確かめるため、フォルダーの名前にも入れる。 */
 export async function tempDir(): Promise<string> {
-  return mkdtemp(path.join(os.tmpdir(), "tuat-sirius-mcp-test-"));
+  return mkdtemp(path.join(os.tmpdir(), "tuat-sirius-mcp 一時 (仮) "));
 }
 
 export async function startApp(

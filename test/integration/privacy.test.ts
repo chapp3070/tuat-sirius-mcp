@@ -213,8 +213,24 @@ describe("氏名などを伏せる（PRIV-05）", () => {
     expect(replies.lms_download_material?.envelope).toMatchObject({
       status: "ok",
       data: { savedPath: null, relativePath: expect.stringContaining("［本人の氏名］") },
-      warnings: [expect.stringContaining("保存しました")],
+      warnings: ["保存しましたが、場所に伏せる情報が含まれるため、完全な場所を返していません。"],
     });
+  });
+
+  it("保存先のフォルダーに氏名があるときは、保存先を変えれば場所を返せることも伝える", async () => {
+    app = await startApp(fullWorld(), { config: permissions((k) => k === "materials") });
+    app.signIn();
+    // Windowsのユーザー名が氏名だと、ふつうの保存先にも氏名が入る。
+    await app.configure({ materialsDir: path.join(app.materialsDir, "試験 太郎") });
+    const { items } = await app.data("lms_list_materials", { courseId: SITE });
+    const { materialId } = (items as Data[]).find((row) => row.kind === "file");
+    const { envelope, raw } = await app.call("lms_download_material", { materialId });
+    expect(envelope).toMatchObject({
+      status: "ok",
+      data: { savedPath: null },
+      warnings: [expect.stringContaining("返していません"), expect.stringMatching(/setup.*保存先を.*変えると/)],
+    });
+    expect(raw).not.toContain("太郎");
   });
 
   it("ページの境目に氏名があっても伏せる", async () => {

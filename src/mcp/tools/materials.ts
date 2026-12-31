@@ -92,6 +92,12 @@ export const downloadMaterial = defineTool({
       if (row.savedPath !== null && redact(row.savedPath) !== row.savedPath) {
         row.savedPath = null;
         warnings.push("保存しましたが、場所に伏せる情報が含まれるため、完全な場所を返していません。");
+        // Windowsのユーザー名が氏名だと、ふつうの保存先では、いつもこうなる。
+        if (redact(root) !== root) {
+          warnings.push(
+            "本人が端末で `npx -y @chapp3070/tuat-sirius-mcp setup` を実行し、保存先を氏名などの入らないフォルダーに変えると、次から完全な場所を返せます。",
+          );
+        }
       }
       if (material.kind === "page") warnings.push(...material.warnings);
       return {
