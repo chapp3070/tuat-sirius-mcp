@@ -10,35 +10,39 @@ export interface Terminal {
   askSecret(question: string): Promise<string>;
 }
 
-/** 本人が Ctrl+C か Ctrl+Z で入力をやめた。 */
+/** 本人が Ctrl+C か Ctrl+D で入力をやめた。 */
 export class InputClosed extends Error {}
 
-export function systemTerminal(): Terminal {
-  const read = async (question: string, output: NodeJS.WritableStream): Promise<string> => {
-    const reader = createInterface({ input: process.stdin, output, terminal: true, historySize: 0 });
+export function systemTerminal(
+  input: NodeJS.ReadableStream & { isTTY?: boolean } = process.stdin,
+  output: NodeJS.WritableStream & { isTTY?: boolean } = process.stdout,
+): Terminal {
+  const read = async (question: string, shown: NodeJS.WritableStream): Promise<string> => {
+    const reader = createInterface({ input, output: shown, terminal: true, historySize: 0 });
     try {
       return await new Promise<string>((resolve, reject) => {
         reader.once("close", () => reject(new InputClosed()));
         reader.question(question).then(resolve, reject);
       });
     } finally {
-      reader.removeAllListeners("close");
+      // Nodeは、キー入力を受け取るのをやめる処理を "close" に付けている。これを外して閉じると、
+      // 前の質問の読み取り役が動き続け、次の秘密の入力まで画面に出す。
       reader.close();
     }
   };
   return {
-    interactive: process.stdin.isTTY === true && process.stdout.isTTY === true,
+    interactive: input.isTTY === true && output.isTTY === true,
     print: (text = "") => {
-      process.stdout.write(`${text}\n`);
+      output.write(`${text}\n`);
     },
-    ask: async (question) => (await read(question, process.stdout)).trim(),
+    ask: async (question) => (await read(question, output)).trim(),
     askSecret: async (question) => {
-      process.stdout.write(question);
+      output.write(question);
       const silent = new Writable({ write: (_chunk, _encoding, done) => done() });
       try {
         return (await read("", silent)).trim();
       } finally {
-        process.stdout.write("\n");
+        output.write("\n");
       }
     },
   };
