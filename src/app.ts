@@ -21,6 +21,8 @@ import type { AppOptions, Services } from "./services.ts";
 
 /** 後片付けに使う時間の上限。クライアントによっては、標準入力を閉じてすぐに強制終了する。 */
 const SHUTDOWN_MS = 3_000;
+/** 後片付けの後も、通信などが残っていて終わらないときに、打ち切るまでの時間。 */
+const LINGER_MS = 1_000;
 
 /** 本番の値。設定ファイルや環境変数では、接続先を変えられない（SEC-01）。 */
 function productionOptions(): AppOptions {
@@ -59,7 +61,20 @@ export async function shutdown(services: Services): Promise<void> {
   const cleanUp = Promise.allSettled([services.login.close(), removeUnfinishedDownloads()]).then(() =>
     removeStaleTempDirs(services.dataDir, true),
   );
-  await Promise.race([cleanUp, pause(SHUTDOWN_MS)]);
+  const done = new AbortController();
+  await Promise.race([cleanUp, pause(SHUTDOWN_MS, done.signal)]);
+  // 待ち時間のタイマーを残すと、プロセスが終わらない。
+  done.abort();
+}
+
+/**
+ * 残った処理がなくなるのを待って、プロセスを終える。
+ * 通信の直後に process.exit を呼ぶと、24.20.0より前のNode.jsは、Windowsで異常終了する
+ * （https://github.com/nodejs/node/issues/56645）。
+ */
+function finish(code: number): void {
+  process.exitCode = code;
+  setTimeout(() => process.exit(code), LINGER_MS).unref();
 }
 
 /** 標準入出力でMCPの通信をする。クライアントが標準入力を閉じたら終わる。 */
@@ -70,7 +85,7 @@ export function serve(services: Services): void {
   const stop = () => {
     if (stopping) return;
     stopping = true;
-    void shutdown(services).finally(() => process.exit(0));
+    void shutdown(services).finally(() => finish(0));
   };
   process.stdin.once("end", stop);
   process.stdin.once("close", stop);
@@ -83,5 +98,5 @@ export async function main(args: readonly string[], options: AppOptions = produc
   if (args.length === 0 && !process.stdin.isTTY) return serve(services);
   const code = await runCli(services, args, systemTerminal());
   await shutdown(services);
-  process.exit(code);
+  finish(code);
 }

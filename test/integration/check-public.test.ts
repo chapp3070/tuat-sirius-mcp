@@ -4,6 +4,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { tempDir } from "../support/app.ts";
+import { NO_WARNING } from "../support/process.ts";
 
 const run = promisify(execFile);
 const SCRIPT = path.resolve("scripts/check-public.ts");
@@ -24,7 +25,7 @@ const write = async (name: string, text: string) => {
   await writeFile(path.join(dir, name), text);
 };
 const check = async (ci = "") => {
-  const { stdout, stderr, code } = await run(process.execPath, [SCRIPT], {
+  const { stdout, stderr, code } = await run(process.execPath, [NO_WARNING, SCRIPT], {
     cwd: dir,
     env: { ...process.env, CI: ci },
   }).then(

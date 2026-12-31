@@ -15,6 +15,8 @@ import { FAST, pipeName } from "./limits.ts";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 export const MAIN = path.join(root, "dist", "main.js");
 const SERVE = path.join(root, "test", "support", "serve.ts");
+/** 24.0.0などの古い版は、試験用の .ts を直接動かすと、標準エラー出力に警告を出す。 */
+export const NO_WARNING = "--disable-warning=ExperimentalWarning";
 
 /** 動かすのに要るものだけを渡し、手元の環境変数に結果が左右されないようにする。 */
 export function cleanEnv(localAppData: string, extra: Record<string, string> = {}): Record<string, string> {
@@ -121,7 +123,7 @@ export async function startWorld(
     secretsFile,
   };
   const children: Child[] = [];
-  const argsFor = (...args: string[]) => [SERVE, JSON.stringify(options), ...args];
+  const argsFor = (...args: string[]) => [NO_WARNING, SERVE, JSON.stringify(options), ...args];
   return {
     mock,
     dataDir,

@@ -154,6 +154,8 @@ export class MockServer {
         });
         s.sendDate = false;
         s.setHeader("date", new Date(Date.now() + this.dateOffsetMs).toUTCString());
+        // 実物の応答には、ヘッダーが何行も付く。少ないと、通信の直後に終わるときの異常終了を再現できない。
+        for (let i = 1; i <= 20; i += 1) s.setHeader(`x-mock-${i}`, "MARK-UNKNOWN-HEADER");
         handle(q, s, url).catch((error) => {
           s.statusCode = 500;
           s.end(String(error));

@@ -97,6 +97,23 @@ describe("別のプロセスとして動くサーバー", () => {
     expect(await readdir(path.join(app.dataDir, "tmp"))).toEqual([]);
   });
 
+  // 通信の直後に process.exit を呼ぶと、24.20.0より前のNode.jsは、結果を出した後に異常終了する。
+  it.each([
+    ["login", 0, "ログインできています。"],
+    // ブラウザーを使えない環境なので、問題が1件ある。
+    ["doctor", 1, "×の付いた項目が1件あります。"],
+  ])("LMSと通信する %s が、最後まで正しく終わる（CLI-01）", async (command, code, text) => {
+    app = await startWorld(world([]));
+    const child = app.start(command);
+    await expect.poll(() => child.stdout, { interval: 5, timeout: 10_000 }).toContain(text);
+    const printedAt = performance.now();
+    expect(await child.exited).toBe(code);
+    // 後片付けの後にタイマーなどが残ると、打ち切るまでの1秒を毎回待つことになる。
+    expect(performance.now() - printedAt).toBeLessThan(1_000);
+    expect(child.stderr).toBe("");
+    expect(app.mock.requests().length).toBeGreaterThan(0);
+  });
+
   it("設定コマンドを、パイプでつないでも設定を変えない（PRIV-02）", async () => {
     app = await startWorld(world([]));
     const before = await readFile(path.join(app.dataDir, "config.json"));

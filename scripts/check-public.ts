@@ -1,7 +1,7 @@
 // 公開するファイルに、個人情報や、実在の科目の情報が混ざっていないかを調べる（要件定義書のPUB-03、AC12）。
 // 見つけた文字は、CIの記録に残らないように表示しない。場所と種類だけを出す。
 import { execFileSync, execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 export interface Problem {
@@ -156,4 +156,5 @@ function main(): void {
   process.exitCode = found.size > 0 ? 1 : 0;
 }
 
-if (import.meta.main) main();
+// import.meta.main は、24.2.0より前のNode.jsにない。使うと、何も調べないまま成功したことになる。
+if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) main();
