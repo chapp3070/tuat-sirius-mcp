@@ -9,7 +9,7 @@ export interface LogEntry {
   method: string;
   path: string;
   query: URLSearchParams;
-  /** 受け取った時刻と、返し終えた時刻（performance.now()）。 */
+  /** 受け取った時刻と、本文を渡し終えたか、途中で切れた時刻（performance.now()）。 */
   start: number;
   end: number;
   userAgent: string;
@@ -142,8 +142,14 @@ export class MockServer {
           status: 0,
         };
         this.log.push(entry);
-        s.on("close", () => {
+        // 閉じた知らせは、PCが混んでいると遅れて届く。本文を渡した時刻を終わりとし、途中で切れたときだけ知らせを使う。
+        const end = s.end.bind(s) as (...args: unknown[]) => ServerResponse;
+        s.end = (...args: unknown[]) => {
           entry.end = performance.now();
+          return end(...args);
+        };
+        s.on("close", () => {
+          if (!s.writableEnded) entry.end = performance.now();
           entry.status = s.statusCode;
         });
         s.sendDate = false;
