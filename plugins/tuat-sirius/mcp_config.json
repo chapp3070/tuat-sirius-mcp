@@ -2,7 +2,7 @@
   "mcpServers": {
     "tuat-sirius": {
       "command": "npx",
-      "args": ["-y", "tuat-sirius-mcp"]
+      "args": ["-y", "@chapp3070/tuat-sirius-mcp"]
     }
   }
 }

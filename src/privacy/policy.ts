@@ -48,7 +48,7 @@ export interface Withheld {
 }
 
 const HOW_TO_ALLOW =
-  "許可するかどうかは本人が決めます。本人が端末で `npx -y tuat-sirius-mcp allow` を実行すると許可できます。";
+  "許可するかどうかは本人が決めます。本人が端末で `npx -y @chapp3070/tuat-sirius-mcp allow` を実行すると許可できます。";
 
 export function isAllowed(rule: Rule, courseId: string | null, policy: Policy): boolean {
   if (rule === "always") return true;

@@ -11,7 +11,7 @@ tuat-sirius-mcpは、東京農工大学の学習管理システム（SIRIUS-LMS�
 
 ## 始め方
 
-1. `sirius_status` を呼ぶ。`setup_required` が返ったら、端末で `npx -y tuat-sirius-mcp setup` を実行するよう本人に頼む。設定が済むまで、ほかのツールは使えない。
+1. `sirius_status` を呼ぶ。`setup_required` が返ったら、端末で `npx -y @chapp3070/tuat-sirius-mcp setup` を実行するよう本人に頼む。設定が済むまで、ほかのツールは使えない。
 2. `loggedIn` が `false` なら、ログインの画面を開くと本人に伝えてから `sirius_login` を呼ぶ。`in_progress` が返ったら、本人がログインを終えるのを待ち、`sirius_status` で確かめる。
 3. 下の表から、目的に合うツールを呼ぶ。
 

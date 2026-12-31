@@ -59,8 +59,10 @@ AIによる課題の提出は、確実に行えることを確かめてから加
 「コマンドプロンプト」を開き、次のコマンドを実行します。画面の案内に従って、AIに渡す情報、教材の保存先、ログインの状態をPCに残すかを選んでください。
 
 ```bat
-npx -y tuat-sirius-mcp setup
+npx -y @chapp3070/tuat-sirius-mcp setup
 ```
+
+名前の初めにある `@chapp3070/` は、省かないでください。付いていない名前は誰でも登録できるので、別の人が作ったプログラムを動かすおそれがあります。
 
 ### 2. AIへの追加
 
@@ -112,14 +114,14 @@ AIに渡した情報は、AIの提供元に送られます。使うAIの設定�
 本文や教材を渡す科目は、次のコマンドで選びます。
 
 ```bat
-npx -y tuat-sirius-mcp allow
+npx -y @chapp3070/tuat-sirius-mcp allow
 ```
 
 渡すのをやめるときは `deny` を使います。伏せる情報の範囲と、PCに残る情報は、[プライバシーの説明](PRIVACY.md)に書きました。
 
 ## 設定コマンド
 
-`npx -y tuat-sirius-mcp` の後に付けて、自分で実行します。
+`npx -y @chapp3070/tuat-sirius-mcp` の後に付けて、自分で実行します。
 
 | コマンド | 内容 |
 | --- | --- |
@@ -150,16 +152,16 @@ TUAT-ID、パスワード、アプリ認証の秘密鍵は、Windowsの資格情
 
 ## 更新
 
-`npx -y tuat-sirius-mcp` は、動かすたびに新しい版がないかをnpmで調べ、あれば切り替えます。AIに追加したMCPサーバーも、AIを起動したときに切り替わります。
+`npx -y @chapp3070/tuat-sirius-mcp` は、動かすたびに新しい版がないかをnpmで調べ、あれば切り替えます。AIに追加したMCPサーバーも、AIを起動したときに切り替わります。
 
 Skillは、追加したときの版のまま変わりません。「AIへの追加」のコマンドにある番号が新しくなったら、[AIから取り外して](#aiからの取り外し)、もう一度追加してください。
 
 使う版を固定したいときは、プラグインの代わりにMCPサーバーだけを登録し、版の番号を付けます。Skillは入りません。
 
 ```bat
-claude mcp add --scope user tuat-sirius "--" npx -y tuat-sirius-mcp@0.1.0
-codex mcp add tuat-sirius "--" npx -y tuat-sirius-mcp@0.1.0
-agy mcp add tuat-sirius "--" npx -y tuat-sirius-mcp@0.1.0
+claude mcp add --scope user tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
+codex mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
+agy mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.0
 ```
 
 ## 困ったとき
@@ -167,13 +169,13 @@ agy mcp add tuat-sirius "--" npx -y tuat-sirius-mcp@0.1.0
 | 起きたこと | 試すこと |
 | --- | --- |
 | PowerShellで「スクリプトの実行が無効」と出る | 「コマンドプロンプト」で実行するか、`npx` を `npx.cmd` に変えます |
-| 「初回設定が済んでいません」と返る | `npx -y tuat-sirius-mcp setup` を実行します |
-| AIがツールを使わない、見つけられない | `npx -y tuat-sirius-mcp --version` を実行し、版の番号が出ることを確かめてから、AIを起動し直します |
+| 「初回設定が済んでいません」と返る | `npx -y @chapp3070/tuat-sirius-mcp setup` を実行します |
+| AIがツールを使わない、見つけられない | `npx -y @chapp3070/tuat-sirius-mcp --version` を実行し、版の番号が出ることを確かめてから、AIを起動し直します |
 | Codexで、起動した直後だけツールが見つからない | `%USERPROFILE%\.codex\config.toml` の先頭に `mcp_optional_startup_grace_ms = 10000` と書きます。ツールの準備が終わるのを、10秒まで待つようになります |
 | ログインの画面が見当たらない | ほかの窓の後ろに開いていることがあります。タスクバーから選びます |
 | 「ほかの処理が接続しています」と返る | 少し待って、もう一度頼みます。PC全体で1件ずつ接続しています |
 | 何度もログインを求められる | 使わないまま約2時間たつと、LMSのログインは切れます。もう一度ログインします |
-| どれでもない | `npx -y tuat-sirius-mcp doctor` を実行します。`×` の付いた項目に原因が出ます |
+| どれでもない | `npx -y @chapp3070/tuat-sirius-mcp doctor` を実行します。`×` の付いた項目に原因が出ます |
 
 直らないときは、[Issue](https://github.com/chapp3070/tuat-sirius-mcp/issues)で知らせてください。`doctor` の結果には、氏名、科目名、課題名が入らないので、そのまま貼れます。画面の写しやAIの応答には個人情報が入るので、貼らないでください。
 
@@ -182,7 +184,7 @@ agy mcp add tuat-sirius "--" npx -y tuat-sirius-mcp@0.1.0
 PCに残した情報を消してから、AIから取り外します。保存した教材は残るので、要らなければ自分で消してください。
 
 ```bat
-npx -y tuat-sirius-mcp forget
+npx -y @chapp3070/tuat-sirius-mcp forget
 ```
 
 ### AIからの取り外し

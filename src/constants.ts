@@ -1,8 +1,14 @@
 import { createRequire } from "node:module";
 
-const pkg = createRequire(import.meta.url)("../package.json") as { version: string; homepage?: string };
+const pkg = createRequire(import.meta.url)("../package.json") as {
+  name: string;
+  version: string;
+  homepage?: string;
+};
 
 export const NAME = "tuat-sirius-mcp";
+/** npmで配る名前。持ち主のアカウント名が付くので、ほかの人は同じ名前で公開できない。 */
+export const PACKAGE_NAME = pkg.name;
 export const VERSION = pkg.version;
 
 // 接続先は固定の値で、設定や環境変数では変えられない（SEC-01）。

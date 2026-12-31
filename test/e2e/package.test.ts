@@ -6,7 +6,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { promisify } from "node:util";
 import { expect, it } from "vitest";
-import { VERSION } from "../../src/constants.ts";
+import { NAME, PACKAGE_NAME, VERSION } from "../../src/constants.ts";
 import { TOOLS } from "../../src/mcp/server.ts";
 import { tempDir } from "../support/app.ts";
 import { Child, cleanEnv } from "../support/process.ts";
@@ -31,7 +31,6 @@ interface Packument {
 }
 
 const run = promisify(exec);
-const NAME = "tuat-sirius-mcp";
 const readJson = async (file: string) => JSON.parse(await readFile(file, "utf8"));
 
 /**
@@ -42,10 +41,11 @@ async function startRegistry(tarball: string, integrity: string) {
   const manifest = await readJson("package.json");
   const server = createServer(async ({ url = "" }, response) => {
     const send = (body: unknown) => response.setHeader("content-type", "application/json").end(JSON.stringify(body));
-    if (url === `/${NAME}`) {
-      const version = { ...manifest, dist: { tarball: `${origin}/${NAME}/-/package.tgz`, integrity } };
-      send({ name: NAME, "dist-tags": { latest: VERSION }, versions: { [VERSION]: version } });
-    } else if (url === `/${NAME}/-/package.tgz`) {
+    // npmは、名前の中の「/」を「%2f」に変えて尋ねる
+    if (decodeURIComponent(url) === `/${PACKAGE_NAME}`) {
+      const version = { ...manifest, dist: { tarball: `${origin}/${PACKAGE_NAME}/-/package.tgz`, integrity } };
+      send({ name: PACKAGE_NAME, "dist-tags": { latest: VERSION }, versions: { [VERSION]: version } });
+    } else if (decodeURIComponent(url) === `/${PACKAGE_NAME}/-/package.tgz`) {
       response.end(await readFile(tarball));
     } else if (url.includes("/-/")) {
       response.writeHead(302, { location: `https://registry.npmjs.org${url}` }).end();
@@ -88,13 +88,13 @@ it("配布元から空のフォルダーに入れると、固定した版だけ�
     const target = path.join(dir, "target");
     await mkdir(target);
     await writeFile(path.join(target, "package.json"), "{}");
-    await run(`npm install --ignore-scripts --no-audit --no-fund --registry=${registry.origin} ${NAME}`, {
+    await run(`npm install --ignore-scripts --no-audit --no-fund --registry=${registry.origin} ${PACKAGE_NAME}`, {
       cwd: target,
     });
 
     const lock: Lock = await readJson("package-lock.json");
     const { packages }: Lock = await readJson(path.join(target, "node_modules", ".package-lock.json"));
-    const own = `node_modules/${NAME}`;
+    const own = `node_modules/${PACKAGE_NAME}`;
     for (const [name, { version, integrity }] of Object.entries(packages)) {
       if (name !== own) expect(lock.packages[name], name).toMatchObject({ version, integrity });
     }

@@ -1,5 +1,5 @@
 {
-  "name": "tuat-sirius-mcp",
+  "name": "@chapp3070/tuat-sirius-mcp",
   "version": "0.1.0",
   "description": "東京農工大学のSIRIUS-LMSをAIから使うための、非公式のローカルMCPサーバー",
   "keywords": [

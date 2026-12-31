@@ -8,12 +8,12 @@ interface ErrorText {
 export const ERROR_TEXT = {
   setup_required: {
     message: "初回設定が済んでいません。",
-    nextStep: "本人が端末で `npx -y tuat-sirius-mcp setup` を実行してください。",
+    nextStep: "本人が端末で `npx -y @chapp3070/tuat-sirius-mcp setup` を実行してください。",
     retryable: false,
   },
   config_broken: {
     message: "設定ファイルを読めません。",
-    nextStep: "本人が端末で `npx -y tuat-sirius-mcp setup` を実行し、設定を作り直してください。",
+    nextStep: "本人が端末で `npx -y @chapp3070/tuat-sirius-mcp setup` を実行し、設定を作り直してください。",
     retryable: false,
   },
   login_required: {
@@ -34,7 +34,7 @@ export const ERROR_TEXT = {
   auto_login_stopped: {
     message: "自動ログインは止まっています。前回の送信が成功したことを確かめられませんでした。",
     nextStep:
-      "本人が画面でログインしてください。自動ログインを再び使うには、端末で `npx -y tuat-sirius-mcp auto-login` を実行します。",
+      "本人が画面でログインしてください。自動ログインを再び使うには、端末で `npx -y @chapp3070/tuat-sirius-mcp auto-login` を実行します。",
     retryable: false,
   },
   turn_busy: {
@@ -96,12 +96,12 @@ export const ERROR_TEXT = {
   not_allowed: {
     message: "この情報をAIに渡すことを、本人が許可していません。",
     nextStep:
-      "許可するかどうかは本人が決めます。許可する場合は、本人が端末で `npx -y tuat-sirius-mcp allow` を実行します。",
+      "許可するかどうかは本人が決めます。許可する場合は、本人が端末で `npx -y @chapp3070/tuat-sirius-mcp allow` を実行します。",
     retryable: false,
   },
   materials_dir_unset: {
     message: "教材を保存するフォルダーが決まっていません。",
-    nextStep: "本人が端末で `npx -y tuat-sirius-mcp setup` を実行し、保存先を選んでください。",
+    nextStep: "本人が端末で `npx -y @chapp3070/tuat-sirius-mcp setup` を実行し、保存先を選んでください。",
     retryable: false,
   },
   consent_required: {
@@ -112,7 +112,7 @@ export const ERROR_TEXT = {
   save_failed: {
     message: "ファイルを保存できませんでした。",
     nextStep:
-      "本人に、保存先のフォルダーがあるか、空き容量が足りているかを確かめてもらってください。保存先は `npx -y tuat-sirius-mcp setup` で変えられます。",
+      "本人に、保存先のフォルダーがあるか、空き容量が足りているかを確かめてもらってください。保存先は `npx -y @chapp3070/tuat-sirius-mcp setup` で変えられます。",
     retryable: false,
   },
   browser_missing: {
@@ -127,7 +127,8 @@ export const ERROR_TEXT = {
   },
   internal: {
     message: "本ツールの内部で問題が起きました。",
-    nextStep: "もう一度呼んでください。続く場合は、本人が端末で `npx -y tuat-sirius-mcp doctor` を実行します。",
+    nextStep:
+      "もう一度呼んでください。続く場合は、本人が端末で `npx -y @chapp3070/tuat-sirius-mcp doctor` を実行します。",
     retryable: true,
   },
 } as const satisfies Record<string, ErrorText>;

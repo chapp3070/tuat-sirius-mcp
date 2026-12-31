@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as z from "zod/v4";
 import { COMMANDS } from "../../src/cli/run-cli.ts";
+import { PACKAGE_NAME } from "../../src/constants.ts";
 import { ERROR_TEXT, type ErrorCode } from "../../src/errors.ts";
 import { envelopeSchema } from "../../src/mcp/envelope.ts";
 import { TOOLS } from "../../src/mcp/server.ts";
@@ -47,9 +48,9 @@ describe("MCPツールの一覧", () => {
     ].join("\n");
     const known = [...names, ...Object.keys(ERROR_TEXT)];
     for (const [name] of texts.matchAll(/\b(?:sirius|lms|portal)_[a-z_]+/g)) expect(known).toContain(name);
-    for (const [, command = ""] of texts.matchAll(/npx -y tuat-sirius-mcp ([a-z-]+)/g)) {
-      expect(Object.keys(COMMANDS)).toContain(command);
-    }
+    const commands = [...texts.matchAll(new RegExp(`npx -y ${PACKAGE_NAME} ([a-z-]+)`, "g"))];
+    expect(commands).not.toHaveLength(0);
+    for (const [, command = ""] of commands) expect(Object.keys(COMMANDS)).toContain(command);
   });
 
   it("対象外の操作をするツールとコマンドがない（要件定義書3.3節）", () => {

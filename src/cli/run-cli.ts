@@ -1,4 +1,4 @@
-import { NAME, VERSION } from "../constants.ts";
+import { NAME, PACKAGE_NAME, VERSION } from "../constants.ts";
 import { ERROR_TEXT, toAppError } from "../errors.ts";
 import type { Services } from "../services.ts";
 import { autoLogin } from "./auto-login.ts";
@@ -66,7 +66,7 @@ function printHelp(terminal: Terminal): void {
   terminal.print(`${NAME} ${VERSION}
 東京農工大学のSIRIUS-LMSをAIから使うための、非公式のツールです。
 
-使い方：npx -y ${NAME} <コマンド>
+使い方：npx -y ${PACKAGE_NAME} <コマンド>
 `);
   for (const [name, { summary }] of Object.entries(COMMANDS)) terminal.print(`  ${name.padEnd(12)}${summary}`);
   terminal.print("\nコマンドを付けないと、AIクライアントと通信するMCPサーバーとして動きます。");

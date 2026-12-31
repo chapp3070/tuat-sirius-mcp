@@ -36,8 +36,8 @@ jobs:
           $version = (Get-Content package.json -Raw -Encoding utf8 | ConvertFrom-Json).version
           if ("v$version" -cne $env:GITHUB_REF_NAME) { throw "package.json の版は $version です" }
           $readme = Get-Content README.md -Raw -Encoding utf8
-          if ($readme -cmatch "OWNER/" -or !$readme.Contains("github.com/$env:GITHUB_REPOSITORY/")) {
-            throw "README.md の OWNER を、公開元のアカウント名に書き換えてください"
+          if (!$readme.Contains("github.com/$env:GITHUB_REPOSITORY/")) {
+            throw "README.md のアカウント名を、公開元のものに書き換えてください"
           }
       - run: npm ci --ignore-scripts
       - run: npm audit signatures

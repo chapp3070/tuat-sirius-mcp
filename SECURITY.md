@@ -6,7 +6,7 @@
 
 次のことを書いてもらえると、早く確かめられます。
 
-- 使っている版（`npx -y tuat-sirius-mcp --version` で出ます）
+- 使っている版（`npx -y @chapp3070/tuat-sirius-mcp --version` で出ます）
 - 起きること
 - 起きるまでの手順
 
