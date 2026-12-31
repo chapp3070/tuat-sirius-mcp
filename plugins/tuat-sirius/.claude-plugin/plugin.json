@@ -1,0 +1,15 @@
+{
+  "name": "tuat-sirius",
+  "displayName": "SIRIUS-LMS（非公式）",
+  "version": "0.1.0",
+  "description": "東京農工大学のSIRIUS-LMSの課題、お知らせ、教材、予定を読む、非公式のツール",
+  "author": { "name": "tuat-sirius-mcp contributors" },
+  "license": "MIT",
+  "keywords": ["mcp", "sakai", "lms", "tuat"],
+  "mcpServers": {
+    "tuat-sirius": {
+      "command": "npx",
+      "args": ["-y", "tuat-sirius-mcp"]
+    }
+  }
+}

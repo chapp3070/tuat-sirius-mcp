@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.log
+.env*
+# 手元だけに置く、公開してはいけない語の一覧（scripts/check-public.ts が読む）
+.check-public-words.txt

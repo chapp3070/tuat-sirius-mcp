@@ -1,0 +1,44 @@
+name: release
+
+# 版の番号のタグ（v0.1.0など）を送ると、npmの承認待ちに置く。公開されるのは、所有者が2要素認証で承認した後になる。
+# 手順は docs/公開と停止の手順.md に書いた。
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  stage:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # npmが、このリポジトリの公開の処理から送られたことを確かめる。長く使えるトークンは要らない（PUB-05）
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          check-latest: true # 承認待ちに置く機能は、npm 11.15から使える
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: タグとパッケージの版と、READMEに書いた公開元を確かめる
+        run: |
+          $version = (Get-Content package.json -Raw -Encoding utf8 | ConvertFrom-Json).version
+          if ("v$version" -cne $env:GITHUB_REF_NAME) { throw "package.json の版は $version です" }
+          $readme = Get-Content README.md -Raw -Encoding utf8
+          if ($readme -cmatch "OWNER/" -or !$readme.Contains("github.com/$env:GITHUB_REPOSITORY/")) {
+            throw "README.md の OWNER を、公開元のアカウント名に書き換えてください"
+          }
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - run: npm stage publish --provenance --access public

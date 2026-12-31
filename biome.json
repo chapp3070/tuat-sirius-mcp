@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!package-lock.json", "!**/*.md"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noConsole": "error" },
+      "style": {
+        "useImportType": "error",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": { "deniedGlobals": { "fetch": "大学への要求は src/net/gateway.ts だけが送ります" } }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "playwright-core": "ブラウザーの操作は src/auth/browser.ts だけで行います",
+              "parse5": "画面の解析は src/lms/dom.ts だけで行います",
+              "@napi-rs/keyring": "資格情報ストアは src/auth/secrets.ts だけが使います",
+              "node:http": "大学への要求は src/net/gateway.ts だけが送ります",
+              "node:https": "大学への要求は src/net/gateway.ts だけが送ります",
+              "node:net": "src/net/machine-lock.ts だけが使います",
+              "node:child_process": "src/platform/windows.ts だけが使います"
+            }
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/net/gateway.ts"],
+      "linter": { "rules": { "style": { "noRestrictedGlobals": "off" } } }
+    },
+    {
+      "includes": [
+        "src/auth/browser.ts",
+        "src/auth/secrets.ts",
+        "src/lms/dom.ts",
+        "src/net/machine-lock.ts",
+        "src/platform/windows.ts"
+      ],
+      "linter": { "rules": { "style": { "noRestrictedImports": "off" } } }
+    },
+    {
+      "includes": ["test/**", "scripts/**", "vitest.config.ts"],
+      "linter": {
+        "rules": {
+          "style": { "noRestrictedGlobals": "off", "noRestrictedImports": "off" },
+          "suspicious": { "noConsole": "off" }
+        }
+      }
+    }
+  ]
+}
