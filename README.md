@@ -48,6 +48,7 @@ AIによる課題の提出は、確実に行えることを確かめてから加
 
 - Windows 11
 - [Node.js](https://nodejs.org/) 24以上
+- [Git](https://git-scm.com/downloads/win)（Claude CodeかCodex CLIに追加するとき）
 - Microsoft EdgeかGoogle Chrome
 - Claude Code、Codex CLI、Google Antigravityのどれか
 - 自分のTUAT-ID
@@ -169,6 +170,7 @@ agy mcp add tuat-sirius "--" npx -y @chapp3070/tuat-sirius-mcp@0.1.1
 | 起きたこと | 試すこと |
 | --- | --- |
 | PowerShellで「スクリプトの実行が無効」と出る | 「コマンドプロンプト」で実行するか、`npx` を `npx.cmd` に変えます |
+| AIに追加するときに「Command 'git' not found」か「program not found」と出る | [Git](https://git-scm.com/downloads/win)を入れ、「コマンドプロンプト」を開き直してから、もう一度追加します |
 | 「初回設定が済んでいません」と返る | `npx -y @chapp3070/tuat-sirius-mcp setup` を実行します |
 | AIがツールを使わない、見つけられない | `npx -y @chapp3070/tuat-sirius-mcp --version` を実行し、版の番号が出ることを確かめてから、AIを起動し直します |
 | Codexで、起動した直後だけツールが見つからない | `%USERPROFILE%\.codex\config.toml` の先頭に `mcp_optional_startup_grace_ms = 10000` と書きます。ツールの準備が終わるのを、10秒まで待つようになります |
